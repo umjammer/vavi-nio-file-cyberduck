@@ -44,7 +44,6 @@ import ch.cyberduck.ui.browser.SearchFilter;
 import com.github.fge.filesystem.driver.DoubleCachedFileSystemDriver;
 import com.github.fge.filesystem.provider.FileSystemFactoryProvider;
 import org.apache.commons.io.IOUtils;
-import org.openqa.selenium.devtools.Reply;
 import vavi.nio.file.Util;
 import vavi.util.Debug;
 
