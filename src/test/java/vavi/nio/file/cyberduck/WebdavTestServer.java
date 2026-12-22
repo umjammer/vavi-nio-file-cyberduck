@@ -24,6 +24,7 @@ import org.apache.catalina.realm.GenericPrincipal;
 import org.apache.catalina.realm.RealmBase;
 import org.apache.catalina.servlets.WebdavServlet;
 import org.apache.catalina.startup.Tomcat;
+import org.apache.catalina.webresources.StandardRoot;
 import org.apache.tomcat.util.descriptor.web.LoginConfig;
 import org.apache.tomcat.util.descriptor.web.SecurityCollection;
 import org.apache.tomcat.util.descriptor.web.SecurityConstraint;
@@ -92,6 +93,10 @@ class WebdavTestServer implements AutoCloseable {
         tomcat.setConnector(connector);
 
         Context context = tomcat.addContext("", root.toString());
+        // with the resource cache, tomcat 11.0.30 (not 11.0.27) serves stale listings just after MKCOL
+        StandardRoot resources = new StandardRoot(context);
+        resources.setCachingAllowed(false);
+        context.setResources(resources);
 
         Wrapper servlet = Tomcat.addServlet(context, "webdav", new WebdavServlet());
         servlet.addInitParameter("readonly", "false");

@@ -3,7 +3,7 @@
 
   <groupId>vavi</groupId>
   <artifactId>vavi-nio-file-cyberduck</artifactId>
-  <version>0.0.14</version>
+  <version>0.0.15</version>
 
   <url>https://github.com/umjammer/vavi-nio-file-cyberduck</url>
   <scm>
@@ -14,9 +14,9 @@
   <properties>
     <cyberduck.version>9.5.4</cyberduck.version>
     <vavi-nio-file-base.groupId>com.github.umjammer</vavi-nio-file-base.groupId> <!-- com.github.fge / com.github.umjammer -->
-    <vavi-nio-file-base.version>0.0.19</vavi-nio-file-base.version>
+    <vavi-nio-file-base.version>0.0.21</vavi-nio-file-base.version>
     <vavi-nio-file-fuse.groupId>com.github.umjammer</vavi-nio-file-fuse.groupId> <!-- vavi / com.github.umjammer -->
-    <vavi-nio-file-fuse.version>0.0.18</vavi-nio-file-fuse.version>
+    <vavi-nio-file-fuse.version>0.0.20</vavi-nio-file-fuse.version>
     <!-- where libfuse (macFUSE) is installed -->
     <native.library.path>/usr/local/lib</native.library.path>
   </properties>
@@ -34,7 +34,7 @@
           <plugin>
             <groupId>org.codehaus.mojo</groupId>
             <artifactId>properties-maven-plugin</artifactId>
-            <version>1.2.1</version>
+            <version>1.5.0</version>
             <executions>
               <execution>
                 <phase>initialize</phase>
@@ -52,7 +52,7 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-surefire-plugin</artifactId>
-            <version>3.2.5</version>
+            <version>3.7.0</version>
             <configuration>
               <environmentVariables>
                 <TEST_MOUNT_POINT>${user.home}/mnt/fuse</TEST_MOUNT_POINT>
@@ -79,7 +79,7 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-surefire-plugin</artifactId>
-            <version>3.2.5</version>
+            <version>3.7.0</version>
             <configuration>
               <argLine>-Djava.util.logging.config.file=${project.build.testOutputDirectory}/logging.properties</argLine>
               <trimStackTrace>false</trimStackTrace>
@@ -95,7 +95,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.12.1</version>
+        <version>3.16.0</version>
         <configuration>
           <release>25</release>
         </configuration>
@@ -207,32 +207,32 @@
 <dependency>
   <groupId>com.fasterxml.jackson.core</groupId>
   <artifactId>jackson-core</artifactId>
-  <version>2.22.3</version>
+  <version>2.23.1</version>
 </dependency>
 <dependency>
   <groupId>com.fasterxml.jackson.core</groupId>
   <artifactId>jackson-databind</artifactId>
-  <version>2.22.3</version>
+  <version>2.23.1</version>
 </dependency>
 <dependency>
   <groupId>org.apache.commons</groupId>
   <artifactId>commons-lang3</artifactId>
-  <version>3.21.0</version>
+  <version>3.22.0</version>
 </dependency>
 <dependency>
   <artifactId>guava</artifactId>
   <groupId>com.google.guava</groupId>
-  <version>33.7.2-jre</version>
+  <version>33.8.0-jre</version>
 </dependency>
 <dependency>
   <groupId>org.bouncycastle</groupId>
   <artifactId>bcpkix-jdk18on</artifactId>
-  <version>1.86</version>
+  <version>1.87</version>
 </dependency>
 <dependency>
   <groupId>org.eclipse.jetty</groupId>
   <artifactId>jetty-http</artifactId>
-  <version>12.1.14</version>
+  <version>12.1.16</version>
   <exclusions>
     <exclusion>
       <groupId>org.slf4j</groupId>
@@ -244,7 +244,27 @@
       <groupId>ch.cyberduck</groupId>
       <artifactId>webdav</artifactId>
       <version>${cyberduck.version}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>com.auth0</groupId>
+          <artifactId>java-jwt</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.glassfish.jaxb</groupId>
+          <artifactId>jaxb-runtime</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
+<dependency>
+  <groupId>com.auth0</groupId>
+  <artifactId>java-jwt</artifactId>
+  <version>4.6.2</version>
+</dependency>
+<dependency>
+  <groupId>org.glassfish.jaxb</groupId>
+  <artifactId>jaxb-runtime</artifactId>
+  <version>2.3.9</version> <!-- keep 2.3.x: sardine (webdav) uses javax.xml.bind, 3.x+ is jakarta.xml.bind -->
+</dependency>
     <dependency>
       <groupId>ch.cyberduck</groupId>
       <artifactId>ssh</artifactId>
@@ -262,17 +282,21 @@
           <groupId>org.bouncycastle</groupId>
           <artifactId>bcprov-jdk18on</artifactId>
         </exclusion>
+        <exclusion>
+          <groupId>com.fasterxml.jackson.dataformat</groupId>
+          <artifactId>jackson-dataformat-cbor</artifactId>
+        </exclusion>
       </exclusions>
     </dependency>
 <dependency>
-  <groupId>org.bouncycastle</groupId>
-  <artifactId>bcprov-jdk18on</artifactId>
-  <version>1.86</version>
+  <groupId>com.fasterxml.jackson.dataformat</groupId>
+  <artifactId>jackson-dataformat-cbor</artifactId>
+  <version>2.23.1</version>
 </dependency>
 <dependency>
   <groupId>com.amazon.ion</groupId>
   <artifactId>ion-java</artifactId>
-  <version>1.12.1</version>
+  <version>1.12.3</version>
 </dependency>
 
     <dependency>
@@ -290,7 +314,7 @@
     <dependency>
       <groupId>com.github.umjammer.vavi-net-auth</groupId> <!-- vavi / com.github.umjammer.vavi-net-auth -->
       <artifactId>vavi-net-auth-common</artifactId>
-      <version>0.1.16</version>
+      <version>0.1.17</version>
     </dependency>
     <dependency>
       <groupId>com.github.umjammer</groupId> <!-- vavi / com.github.umjammer -->
@@ -337,7 +361,7 @@
     <dependency>
       <groupId>org.apache.sshd</groupId>
       <artifactId>sshd-sftp</artifactId>
-      <version>2.20.0</version>
+      <version>2.21.0</version>
       <scope>test</scope>
       <exclusions>
         <exclusion>
@@ -349,7 +373,7 @@
     <dependency>
       <groupId>org.apache.tomcat.embed</groupId>
       <artifactId>tomcat-embed-core</artifactId>
-      <version>11.0.26</version>
+      <version>11.0.30</version>
       <scope>test</scope>
     </dependency>
 
